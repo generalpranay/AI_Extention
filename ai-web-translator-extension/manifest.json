@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "AI Web Translator & Summarizer",
+  "version": "1.0",
+  "description": "Translate and summarize any webpage using Azure AI.",
+  "permissions": ["activeTab", "scripting", "storage"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Translate This Page"
+  },
+  "side_panel": {
+    "default_path": "sidebar.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"]
+    }
+  ]
+}
